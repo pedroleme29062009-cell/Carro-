@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Black White Car Wash</title>
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --surface: #111827;
+      --surface2: #1a2332;
+      --border: #243044;
+      --text: #ffffff;
+      --muted: #8b9cb3;
+      --primary: #00a8ff;
+      --primary-hover: #0090e0;
+      --primary-soft: rgba(0, 168, 255, 0.15);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.15);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --purple: #a855f7;
+      --radius: 14px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* HEADER */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, #00a8ff, #0066cc);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 0 16px rgba(0,168,255,0.3);
+    }
+    .logo-name { font-size: 18px; font-weight: 800; }
+    .logo-name span { color: var(--primary); }
+    .btn-help {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(0,168,255,0.3);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* MAIN */
+    .main { padding: 20px; max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); margin-bottom: 20px; font-size: 15px; }
+
+    /* MENU BLOCKS (home) */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .menu-block {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .menu-block:hover, .menu-block:active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .menu-block .icon { font-size: 36px; }
+    .menu-block .label { font-size: 16px; font-weight: 700; }
+    .menu-block .desc { font-size: 13px; color: var(--muted); }
+
+    /* STATS */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .stat-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-block .num { font-size: 28px; font-weight: 800; color: var(--primary); }
+    .stat-block .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* PAGE HEADER */
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .btn-back {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      width: 48px; height: 48px;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .btn-back:hover { border-color: var(--primary); }
+
+    /* BIG BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      min-height: 50px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #000;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #000; }
+    .btn-outline {
+      background: transparent;
+      color: var(--muted);
+      border: 2px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--text); color: var(--text); }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 2px solid rgba(239,68,68,0.4);
+    }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 10px 14px; font-size: 14px; min-height: 40px; }
+    .actions { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+
+    /* CARDS LIST */
+    .item-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .item-card .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .item-card .title { font-size: 17px; font-weight: 700; }
+    .item-card .meta { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    .item-card .row-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* BADGE */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .badge-aguardando { background: var(--warning-soft); color: var(--warning); }
+    .badge-andamento { background: var(--primary-soft); color: var(--primary); }
+    .badge-finalizado { background: var(--success-soft); color: var(--success); }
+    .badge-entregue { background: rgba(6,182,212,0.15); color: #22d3ee; }
+    .badge-gratis { background: rgba(168,85,247,0.2); color: var(--purple); }
+    .badge-cash { background: var(--success-soft); color: var(--success); }
+    .badge-low { background: var(--danger-soft); color: var(--danger); }
+    .badge-ok { background: var(--success-soft); color: var(--success); }
+
+    /* FORMS */
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input, select, textarea {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+      width: 100%;
+      min-height: 50px;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    textarea { min-height: 80px; resize: vertical; }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+    .check-row input { width: 22px; height: 22px; accent-color: var(--primary); min-height: auto; }
+    .check-row span { font-size: 16px; font-weight: 600; }
+
+    .info-box {
+      background: var(--primary-soft);
+      border: 2px solid rgba(0,168,255,0.3);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: #7dd3fc;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+    .info-box.success {
+      background: var(--success-soft);
+      border-color: rgba(34,197,94,0.3);
+      color: #86efac;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .empty .icon { font-size: 48px; margin-bottom: 12px; }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.2s;
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+    .modal {
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      padding: 24px 20px 32px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h2 { font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .modal-actions .btn { flex: 1; }
+
+    /* TUTORIAL */
+    .tutorial-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .tutorial-box {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 20px;
+      padding: 28px 24px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+    .tutorial-box .step-num {
+      background: var(--primary);
+      color: #000;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+    .tutorial-box h2 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    .tutorial-box p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .tutorial-dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .tutorial-dots span {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+    .tutorial-dots span.active { background: var(--primary); }
+
+    .progress-bar-wrap {
+      background: var(--border);
+      border-radius: 6px;
+      height: 8px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 6px;
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 24px 0 16px;
+      font-size: 12px;
+      color: var(--muted);
+      opacity: 0.4;
+    }
+
+    /* LOGIN */
+    #login-screen {
+      position: fixed; inset: 0; z-index: 300; background: var(--bg);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .login-box {
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: 20px; padding: 28px 22px; width: 100%; max-width: 400px;
+    }
+    .login-box .logo { justify-content: center; margin-bottom: 8px; }
+    .login-box h1 { text-align: center; font-size: 20px; }
+    .login-box .subtitle { text-align: center; }
+    .login-erro { color: var(--danger); font-size: 14px; margin-bottom: 12px; min-height: 20px; text-align: center; }
+    .user-chip { display: flex; align-items: center; gap: 8px; }
+    .user-chip small { color: var(--muted); font-size: 12px; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sync-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--warning); display: inline-block; }
+    .sync-dot.on { background: var(--success); }
+    #app { display: none; }
+
+    @media (max-width: 500px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login-screen">
+    <form class="login-box" id="login-form" autocomplete="on">
+      <div class="logo"><div class="logo-icon">🚿</div><div class="logo-name">BLACK<span>WHITE</span></div></div>
+      <h1>Entrar</h1>
+      <p class="subtitle">Acesso somente para a equipe</p>
+      <div class="form-group">
+        <label for="login-email">E-mail</label>
+        <input type="email" id="login-email" autocomplete="username" required maxlength="160">
+      </div>
+      <div class="form-group">
+        <label for="login-senha">Senha</label>
+        <input type="password" id="login-senha" autocomplete="current-password" required maxlength="128">
+      </div>
+      <div class="login-erro" id="login-erro" role="alert"></div>
+      <button class="btn btn-primary btn-block" id="login-btn" type="submit">Entrar</button>
+    </form>
+  </div>
+
+  <div id="app">
+
+  <!-- TUTORIAL (só 1ª vez) -->
+  <div class="tutorial-overlay" id="tutorial" style="display:none">
+    <div class="tutorial-box">
+      <div class="step-num" id="tut-num">1</div>
+      <h2 id="tut-title">Bem-vindo!</h2>
+      <p id="tut-text">Este é o sistema do Black White Car Wash. Vamos te mostrar como usar em 4 passos simples.</p>
+      <div class="tutorial-dots" id="tut-dots">
+        <span class="active"></span><span></span><span></span><span></span>
+      </div>
+      <button class="btn btn-primary btn-block" id="tut-btn" onclick="nextTutorial()">Próximo →</button>
+      <button class="btn btn-outline btn-block" style="margin-top:10px" onclick="skipTutorial()">Pular tutorial</button>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">🚿</div>
+      <div class="logo-name">BLACK<span>WHITE</span></div>
+    </div>
+    <div class="user-chip">
+      <span class="sync-dot" id="sync-dot" title="Sincronização em tempo real"></span>
+      <small id="user-label"></small>
+      <button class="btn-help" onclick="startTutorial()">❓</button>
+      <button class="btn-help" onclick="sair()">Sair</button>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- HOME / MENU -->
+    <section id="home" class="section active">
+      <h1>Olá! 👋</h1>
+      <p class="subtitle">O que você quer fazer?</p>
+
+      <div class="stats-row" id="home-stats">
+        <div class="stat-block">
+          <div class="num" id="stat-abertas">0</div>
+          <div class="lbl">Aguardando</div>
+        </div>
+        <div class="stat-block">
+          <div class="num" id="stat-andamento">0</div>
+          <div class="lbl">Em andamento</div>
+        </div>
+        <div class="stat-block">
+          <div class="num" id="stat-mes">0</div>
+          <div class="lbl">Este mês</div>
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-block" onclick="goTo('ordens')">
+          <div class="icon">📋</div>
+          <div class="label">Ordens</div>
+          <div class="desc">Abrir e gerenciar lavagens</div>
+        </div>
+        <div class="menu-block" onclick="goTo('clientes')">
+          <div class="icon">👤</div>
+          <div class="label">Clientes</div>
+          <div class="desc">Cadastrar pessoas</div>
+        </div>
+        <div class="menu-block" onclick="goTo('veiculos')">
+          <div class="icon">🚗</div>
+          <div class="label">Veículos</div>
+          <div class="desc">Placas e carros</div>
+        </div>
+        <div class="menu-block" onclick="goTo('servicos')">
+          <div class="icon">🧴</div>
+          <div class="label">Serviços</div>
+          <div class="desc">Tipos de lavagem</div>
+        </div>
+        <div class="menu-block" onclick="goTo('estoque')">
+          <div class="icon">📦</div>
+          <div class="label">Estoque</div>
+          <div class="desc">Produtos e quantidades</div>
+        </div>
+        <div class="menu-block" onclick="goTo('fidelidade')">
+          <div class="icon">🎁</div>
+          <div class="label">Fidelidade</div>
+          <div class="desc">Grátis e cashback</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDENS -->
+    <section id="ordens" class="section">
+      <div class="page-header">
+        <button class="btn-back" onclick="goTo('home')">←</button>
+        <div>
+          <h1>Ordens</h1>
+          <p class="subtitle" style="margin:0">Lavagens em andamento</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary btn-block" onclick="abrirModalOrdem()">+ Nova ordem de lavagem</button>
+      </div>
+      <div id="lista-ordens"></div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section id="clientes" class="section">
+      <div class="page-header">
+        <button class="btn-back" onclick="goTo('home')">←</button>
+        <div>
+          <h1>Clientes</h1>
+          <p class="subtitle" style="margin:0">Quem lava aqui</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary btn-block" onclick="abrirModalCliente()">+ Novo cliente</button>
+      </div>
+      <div id="lista-clientes"></div>
+    </section>
+
+    <!-- VEÍCULOS -->
+    <section id="veiculos" class="section">
+      <div class="page-header">
+        <button class="btn-back" onclick="goTo('home')">←</button>
+        <div>
+          <h1>Veículos</h1>
+          <p class="subtitle" style="margin:0">Placas cadastradas</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary btn-block" onclick="abrirModalVeiculo()">+ Novo veículo</button>
+      </div>
+      <div id="lista-veiculos"></div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="section">
+      <div class="page-header">
+        <button class="btn-back" onclick="goTo('home')">←</button>
+        <div>
+          <h1>Serviços</h1>
+          <p class="subtitle" style="margin:0">Tipos de lavagem</p>
+        </div>
+      </div>
+      <div class="info-box">Extra em todas: <strong>Shampoo com Cera = + R$ 10</strong></div>
+      <div class="actions admin-only">
+        <button class="btn btn-primary btn-block" onclick="abrirModalServico()">+ Novo serviço</button>
+      </div>
+      <div id="lista-servicos"></div>
+    </section>
+
+    <!-- ESTOQUE -->
+    <section id="estoque" class="section">
+      <div class="page-header">
+        <button class="btn-back" onclick="goTo('home')">←</button>
+        <div>
+          <h1>Estoque</h1>
+          <p class="subtitle" style="margin:0">Produtos disponíveis</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary btn-block" onclick="abrirModalEstoque()">+ Novo produto</button>
+      </div>
+      <div id="lista-estoque"></div>
+    </section>
+
+    <!-- FIDELIDADE -->
+    <section id="fidelidade" class="section">
+      <div class="page-header">
+        <button class="btn-back" onclick="goTo('home')">←</button>
+        <div>
+          <h1>Fidelidade</h1>
+          <p class="subtitle" style="margin:0">A cada 10 = 1 grátis · Indicação = 30%</p>
+        </div>
+      </div>
+      <div class="info-box">
+        <strong>Como funciona:</strong><br>
+        • A cada 10 lavagens do mesmo carro → 1 grátis<br>
+        • Quando alguém indica um amigo → ganha 30% de cashback
+      </div>
+      <h2 style="font-size:17px;margin-bottom:12px">🚗 Ranking de lavagens</h2>
+      <div id="lista-fidelidade"></div>
+      <h2 style="font-size:17px;margin:24px 0 12px">💰 Cashback</h2>
+      <div id="lista-cashback"></div>
+    </section>
+
+    <footer class="app-footer">© DDev</footer>
+  </div>
+
+  <!-- MODAL CLIENTE -->
+  <div class="modal-overlay" id="modal-cliente">
+    <div class="modal">
+      <h2 id="titulo-modal-cliente">Novo cliente</h2>
+      <div class="form-group">
+        <label>Nome completo *</label>
+        <input type="text" id="cliente-nome" placeholder="Ex: João da Silva">
+      </div>
+      <div class="form-group">
+        <label>Telefone *</label>
+        <input type="text" id="cliente-telefone" placeholder="(16) 99999-9999">
+      </div>
+      <div class="form-group">
+        <label>E-mail (opcional)</label>
+        <input type="email" id="cliente-email" placeholder="email@exemplo.com">
+      </div>
+      <div class="form-group">
+        <label>Indicado por (cashback 30%)</label>
+        <select id="cliente-indicado-por"><option value="">Ninguém</option></select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="fecharModal('modal-cliente')">Cancelar</button>
+        <button class="btn btn-primary" onclick="salvarCliente()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL VEÍCULO -->
+  <div class="modal-overlay" id="modal-veiculo">
+    <div class="modal">
+      <h2 id="titulo-modal-veiculo">Novo veículo</h2>
+      <div class="form-group">
+        <label>Placa *</label>
+        <input type="text" id="veiculo-placa" placeholder="ABC1D23" style="text-transform:uppercase;font-size:20px;font-weight:700;letter-spacing:2px">
+      </div>
+      <div class="form-group">
+        <label>Modelo *</label>
+        <input type="text" id="veiculo-modelo" placeholder="Ex: Gol 1.0">
+      </div>
+      <div class="form-group">
+        <label>Cor</label>
+        <input type="text" id="veiculo-cor" placeholder="Ex: Prata">
+      </div>
+      <div class="form-group">
+        <label>Dono (cliente) *</label>
+        <select id="veiculo-cliente"></select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="fecharModal('modal-veiculo')">Cancelar</button>
+        <button class="btn btn-primary" onclick="salvarVeiculo()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SERVIÇO -->
+  <div class="modal-overlay" id="modal-servico">
+    <div class="modal">
+      <h2 id="titulo-modal-servico">Novo serviço</h2>
+      <div class="form-group">
+        <label>Nome *</label>
+        <input type="text" id="servico-nome" placeholder="Ex: Simples 01">
+      </div>
+      <div class="form-group">
+        <label>Preço (R$)</label>
+        <input type="number" id="servico-preco" placeholder="0.00" step="0.01" min="0">
+      </div>
+      <div class="form-group">
+        <label>O que inclui</label>
+        <textarea id="servico-descricao" placeholder="Descreva o que tem neste serviço..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="fecharModal('modal-servico')">Cancelar</button>
+        <button class="btn btn-primary" onclick="salvarServico()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ESTOQUE -->
+  <div class="modal-overlay" id="modal-estoque">
+    <div class="modal">
+      <h2 id="titulo-modal-estoque">Novo produto</h2>
+      <div class="form-group">
+        <label>Nome do produto *</label>
+        <input type="text" id="estoque-nome" placeholder="Ex: Shampoo">
+      </div>
+      <div class="form-group">
+        <label>Quantidade *</label>
+        <input type="number" id="estoque-qtd" placeholder="0" min="0" step="0.1">
+      </div>
+      <div class="form-group">
+        <label>Unidade</label>
+        <select id="estoque-unidade">
+          <option value="un">Unidade</option>
+          <option value="L">Litro</option>
+          <option value="ml">ml</option>
+          <option value="kg">kg</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Aviso quando chegar a</label>
+        <input type="number" id="estoque-min" placeholder="5" min="0" step="0.1">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="fecharModal('modal-estoque')">Cancelar</button>
+        <button class="btn btn-primary" onclick="salvarEstoque()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ORDEM -->
+  <div class="modal-overlay" id="modal-ordem">
+    <div class="modal">
+      <h2>Nova ordem de lavagem</h2>
+      <div class="form-group">
+        <label>Cliente *</label>
+        <select id="ordem-cliente" onchange="onClienteChange()"></select>
+      </div>
+      <div class="form-group">
+        <label>Veículo (placa) *</label>
+        <select id="ordem-veiculo" onchange="onVeiculoChange()"></select>
+      </div>
+      <div class="form-group">
+        <label>Tipo de lavagem *</label>
+        <select id="ordem-servico" onchange="onServicoChange()"></select>
+      </div>
+      <div class="form-group">
+        <label>Valor (R$)</label>
+        <input type="number" id="ordem-valor-base" step="0.01" min="0" oninput="recalcular()">
+      </div>
+      <label class="check-row" for="ordem-cera">
+        <input type="checkbox" id="ordem-cera" onchange="recalcular()">
+        <span>+ Shampoo com Cera (R$ 10)</span>
+      </label>
+      <div id="fidelidade-aviso" style="display:none"></div>
+      <div class="form-group">
+        <label>Usar cashback (R$)</label>
+        <input type="number" id="ordem-cashback" step="0.01" min="0" value="0" oninput="recalcular()">
+      </div>
+      <div class="form-group">
+        <label>Valor final a pagar</label>
+        <input type="number" id="ordem-valor-final" step="0.01" readonly style="font-weight:800;font-size:22px;color:var(--success);background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.3)">
+      </div>
+      <div class="form-group">
+        <label>Observações</label>
+        <textarea id="ordem-obs" placeholder="Opcional..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="fecharModal('modal-ordem')">Cancelar</button>
+        <button class="btn btn-primary" onclick="salvarOrdem()">Abrir ordem</button>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /#app -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script>
+    // ============================================================
+    // CONFIGURAÇÃO — cole aqui os dados do seu projeto Supabase
+    // (Project Settings > API). A chave "anon/publishable" é PÚBLICA por
+    // desenho: quem protege os dados é o RLS do banco. NUNCA cole aqui a
+    // chave "service_role" nem a senha do banco.
+    // ============================================================
+    const SUPABASE_URL = 'COLE_AQUI_A_URL_DO_PROJETO';
+    const SUPABASE_ANON_KEY = 'COLE_AQUI_A_CHAVE_ANON';
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true }
+    });
+
+    const TUTORIAL_KEY = 'bw_tutorial_done';
+    let clientes = [], veiculos = [], servicos = [], ordens = [], estoque = [];
+    let editId = null;
+    let perfil = null;              // { nome, role }
+    let canal = null;               // canal realtime
+    let appIniciado = false;
+    const CERA = 10, CICLO = 10;
+    const INATIVIDADE_MS = 30 * 60 * 1000;
+
+    const isAdmin = () => perfil && perfil.role === 'admin';
+
+    // ===== SEGURANÇA: escapar tudo que vem do banco antes de virar HTML =====
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+        ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    }
+    const STATUS_OK = ['aguardando', 'andamento', 'finalizado', 'entregue'];
+
+    function erroAmigavel(e) {
+      const m = (e && e.message) || '';
+      if (e && e.code === '23505') return 'Já existe um veículo com essa placa.';
+      if (e && e.code === '23514') return 'Algum campo está com valor inválido (confira a placa: ABC1D23).';
+      if (e && (e.code === '42501' || /row-level security|permission denied/i.test(m))) return 'Você não tem permissão para fazer isso.';
+      if (/Failed to fetch|NetworkError/i.test(m)) return 'Sem conexão com o servidor. Tente de novo.';
+      return 'Não foi possível concluir. ' + (m || '');
+    }
+    async function ok(promise) {
+      const { data, error } = await promise;
+      if (error) { alert(erroAmigavel(error)); throw error; }
+      return data;
+    }
+
+    // ===== TUTORIAL =====
+    const tutSteps = [
+      { title: 'Bem-vindo!', text: 'Este é o sistema do Black White Car Wash. Vamos te mostrar como usar em 4 passos simples.' },
+      { title: 'Menu principal', text: 'Na tela inicial você vê blocos grandes. Toque em qualquer um para entrar: Ordens, Clientes, Veículos, etc.' },
+      { title: 'Como lavar um carro', text: '1º Cadastre o cliente\n2º Cadastre o veículo (placa)\n3º Abra uma Ordem de lavagem\n4º Vá mudando o status: Iniciar → Finalizar → Entregar' },
+      { title: 'Pronto!', text: 'Fidelidade: a cada 10 lavagens o cliente ganha 1 grátis.\nIndicação: quem indicar ganha 30% de cashback.\nTudo que a equipe faz aparece na hora para todos.\n\nQualquer dúvida, toque em ❓ no topo.' }
+    ];
+    let tutStep = 0;
+    function startTutorial() { tutStep = 0; showTutorialStep(); document.getElementById('tutorial').style.display = 'flex'; }
+    function showTutorialStep() {
+      const s = tutSteps[tutStep];
+      document.getElementById('tut-num').textContent = tutStep + 1;
+      document.getElementById('tut-title').textContent = s.title;
+      document.getElementById('tut-text').textContent = s.text;
+      document.getElementById('tut-text').style.whiteSpace = 'pre-line';
+      document.getElementById('tut-btn').textContent = tutStep === tutSteps.length - 1 ? 'Começar a usar ✓' : 'Próximo →';
+      document.getElementById('tut-dots').innerHTML = tutSteps.map((_, i) => '<span class="' + (i === tutStep ? 'active' : '') + '"></span>').join('');
+    }
+    function nextTutorial() { if (tutStep < tutSteps.length - 1) { tutStep++; showTutorialStep(); } else skipTutorial(); }
+    function skipTutorial() {
+      document.getElementById('tutorial').style.display = 'none';
+      try { localStorage.setItem(TUTORIAL_KEY, '1'); } catch (e) {}
+    }
+
+    // ===== HELPERS =====
+    function money(n) { return 'R$ ' + Number(n || 0).toFixed(2).replace('.', ','); }
+    function statusLabel(s) { return { aguardando:'Aguardando', andamento:'Em andamento', finalizado:'Finalizado', entregue:'Entregue' }[s] || s; }
+    function isGratis(lavagens) { return lavagens > 0 && (lavagens + 1) % CICLO === 0; }
+    function goTo(section) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(section).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    // ===== LOGIN / SESSÃO =====
+    let tentativas = 0, bloqueadoAte = 0;
+    document.getElementById('login-form').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const erro = document.getElementById('login-erro');
+      const btn = document.getElementById('login-btn');
+      if (Date.now() < bloqueadoAte) {
+        erro.textContent = 'Aguarde alguns segundos antes de tentar de novo.';
+        return;
+      }
+      btn.disabled = true; erro.textContent = '';
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-senha').value;
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+      if (error) {
+        tentativas++;
+        if (tentativas >= 5) { bloqueadoAte = Date.now() + 30000; tentativas = 0; }
+        // mensagem genérica: não revela se o e-mail existe
+        erro.textContent = /rate|too many/i.test(error.message)
+          ? 'Muitas tentativas. Aguarde um pouco e tente de novo.'
+          : 'E-mail ou senha incorretos.';
+        return;
+      }
+      tentativas = 0;
+      document.getElementById('login-senha').value = '';
+    });
+
+    async function sair() {
+      await sb.auth.signOut();
+    }
+
+    function mostrarLogin() {
+      pararRealtime();
+      perfil = null; appIniciado = false;
+      clientes = []; veiculos = []; servicos = []; ordens = []; estoque = [];
+      document.getElementById('app').style.display = 'none';
+      document.getElementById('login-screen').style.display = 'flex';
+    }
+
+    async function entrarNoApp(user) {
+      const { data, error } = await sb.from('perfis').select('nome, role, ativo').eq('id', user.id).maybeSingle();
+      if (error || !data || !data.ativo) {
+        await sb.auth.signOut();
+        document.getElementById('login-erro').textContent = 'Seu acesso não está liberado. Fale com o administrador.';
+        return;
+      }
+      perfil = data;
+      document.getElementById('user-label').textContent = (perfil.nome || user.email) + (isAdmin() ? ' · admin' : '');
+      document.body.classList.toggle('is-admin', isAdmin());
+      document.querySelectorAll('.admin-only').forEach(el => { el.style.display = isAdmin() ? '' : 'none'; });
+      const vb = document.getElementById('ordem-valor-base');
+      vb.readOnly = !isAdmin();
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      if (appIniciado) return;
+      appIniciado = true;
+      await carregarTudo();
+      iniciarRealtime();
+      try { if (!localStorage.getItem(TUTORIAL_KEY)) startTutorial(); } catch (e) {}
+    }
+
+    sb.auth.onAuthStateChange((event, session) => {
+      if (session && session.user) {
+        // setTimeout evita travar o cliente do Supabase dentro do callback
+        setTimeout(() => entrarNoApp(session.user), 0);
+      } else {
+        mostrarLogin();
+      }
+    });
+
+    // Logout automático por inatividade
+    let timerInat = null;
+    function resetInatividade() {
+      clearTimeout(timerInat);
+      timerInat = setTimeout(() => { if (perfil) sair(); }, INATIVIDADE_MS);
+    }
+    ['click', 'keydown', 'touchstart', 'scroll'].forEach(ev =>
+      window.addEventListener(ev, resetInatividade, { passive: true }));
+    resetInatividade();
+
+    // ===== DADOS (banco compartilhado) =====
+    function mapCliente(c) { return { id:c.id, nome:c.nome, telefone:c.telefone, email:c.email||'', indicadoPor:c.indicado_por, cashback:Number(c.cashback)||0, indicacoes:c.indicacoes||0 }; }
+    function mapVeiculo(v) { return { id:v.id, placa:v.placa, modelo:v.modelo, cor:v.cor||'', clienteId:v.cliente_id, lavagens:v.lavagens||0 }; }
+    function mapOrdem(o) { return { id:o.id, clienteId:o.cliente_id, veiculoId:o.veiculo_id, servicoId:o.servico_id, valorBase:Number(o.valor_base), cera:o.cera, cashUsado:Number(o.cash_usado), valorFinal:Number(o.valor_final), gratis:o.gratis, obs:o.obs, status:o.status, data:o.criado_em }; }
+
+    async function carregarTudo() {
+      const [c, v, s, o, e] = await Promise.all([
+        sb.from('clientes').select('*').order('nome'),
+        sb.from('veiculos').select('*').order('placa'),
+        sb.from('servicos').select('*').order('id'),
+        sb.from('ordens').select('*').order('id', { ascending: false }).limit(500),
+        sb.from('estoque').select('*').order('nome')
+      ]);
+      const falha = [c, v, s, o, e].find(r => r.error);
+      if (falha) { console.error(falha.error); return; }
+      clientes = c.data.map(mapCliente);
+      veiculos = v.data.map(mapVeiculo);
+      servicos = s.data.map(x => ({ id:x.id, nome:x.nome, descricao:x.descricao||'', preco:Number(x.preco)||0 }));
+      ordens = o.data.map(mapOrdem);
+      estoque = e.data.map(x => ({ id:x.id, nome:x.nome, qtd:Number(x.qtd), unidade:x.unidade, minimo:Number(x.minimo) }));
+      renderAll();
+    }
+
+    let tRecarga = null;
+    function agendarRecarga() { clearTimeout(tRecarga); tRecarga = setTimeout(carregarTudo, 250); }
+
+    function iniciarRealtime() {
+      pararRealtime();
+      canal = sb.channel('bw-sync');
+      ['clientes', 'veiculos', 'servicos', 'estoque', 'ordens'].forEach(t =>
+        canal.on('postgres_changes', { event: '*', schema: 'public', table: t }, agendarRecarga));
+      canal.subscribe(status => {
+        document.getElementById('sync-dot').classList.toggle('on', status === 'SUBSCRIBED');
+        if (status === 'SUBSCRIBED') agendarRecarga();   // garante dados frescos ao reconectar
+      });
+    }
+    function pararRealtime() {
+      if (canal) { sb.removeChannel(canal); canal = null; }
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && perfil) agendarRecarga(); });
+
+    function renderAll() {
+      renderHome(); renderOrdens(); renderClientes(); renderVeiculos();
+      renderServicos(); renderEstoque(); renderFidelidade();
+    }
+
+    function renderHome() {
+      document.getElementById('stat-abertas').textContent = ordens.filter(o => o.status === 'aguardando').length;
+      document.getElementById('stat-andamento').textContent = ordens.filter(o => o.status === 'andamento').length;
+      const now = new Date();
+      document.getElementById('stat-mes').textContent = ordens.filter(o => {
+        const d = new Date(o.data);
+        return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+      }).length;
+    }
+
+    // ===== ORDENS =====
+    function renderOrdens() {
+      const el = document.getElementById('lista-ordens');
+      if (!ordens.length) {
+        el.innerHTML = '<div class="empty"><div class="icon">📋</div>Nenhuma ordem ainda.<br>Toque no botão acima para criar.</div>';
+        return;
+      }
+      el.innerHTML = ordens.map(o => {
+        const cli = clientes.find(c => c.id === o.clienteId);
+        const vei = veiculos.find(v => v.id === o.veiculoId);
+        const ser = servicos.find(s => s.id === o.servicoId);
+        const data = new Date(o.data).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+        const extras = [];
+        if (o.cera) extras.push('Cera');
+        if (o.gratis) extras.push('GRÁTIS');
+        const st = STATUS_OK.includes(o.status) ? o.status : 'aguardando';
+        let btns = '';
+        if (st === 'aguardando') btns += '<button class="btn btn-primary btn-sm" onclick="mudarStatus('+o.id+',\'andamento\')">▶ Iniciar</button> ';
+        if (st === 'andamento') btns += '<button class="btn btn-success btn-sm" onclick="mudarStatus('+o.id+',\'finalizado\')">✓ Finalizar</button> ';
+        if (st === 'finalizado') btns += '<button class="btn btn-outline btn-sm" onclick="mudarStatus('+o.id+',\'entregue\')">Entregar</button> ';
+        if (isAdmin()) btns += '<button class="btn btn-danger btn-sm" onclick="excluirOrdem('+o.id+')">Excluir</button>';
+        return '<div class="item-card"><div class="top"><div><div class="title">#'+o.id+' · '+esc(vei?vei.placa:'—')+'</div><div class="meta">'+esc(cli?cli.nome:'—')+' · '+esc(ser?ser.nome:'—')+(extras.length?' · '+esc(extras.join(', ')):'')+'</div><div class="meta">'+esc(data)+'</div>'+(o.obs?'<div class="meta">📝 '+esc(o.obs)+'</div>':'')+'</div><span class="badge badge-'+st+'">'+statusLabel(st)+'</span></div><div style="font-size:18px;font-weight:700;margin-top:4px">'+money(o.valorFinal)+'</div><div class="row-actions">'+btns+'</div></div>';
+      }).join('');
+    }
+
+    function abrirModalOrdem() {
+      const selCli = document.getElementById('ordem-cliente');
+      selCli.innerHTML = '<option value="">Toque para escolher...</option>' + clientes.map(c => {
+        const cash = c.cashback > 0 ? ' (cash '+money(c.cashback)+')' : '';
+        return '<option value="'+c.id+'">'+esc(c.nome+cash)+'</option>';
+      }).join('');
+      const selSer = document.getElementById('ordem-servico');
+      selSer.innerHTML = '<option value="">Toque para escolher...</option>' + servicos.map(s =>
+        '<option value="'+s.id+'" data-preco="'+s.preco+'">'+esc(s.nome)+' — '+money(s.preco)+'</option>'
+      ).join('');
+      document.getElementById('ordem-veiculo').innerHTML = '<option value="">Escolha o cliente primeiro</option>';
+      document.getElementById('ordem-valor-base').value = '';
+      document.getElementById('ordem-valor-final').value = '';
+      document.getElementById('ordem-cera').checked = false;
+      document.getElementById('ordem-cashback').value = '0';
+      document.getElementById('ordem-obs').value = '';
+      document.getElementById('fidelidade-aviso').style.display = 'none';
+      document.getElementById('modal-ordem').classList.add('open');
+    }
+
+    function onClienteChange() {
+      const clienteId = Number(document.getElementById('ordem-cliente').value);
+      const sel = document.getElementById('ordem-veiculo');
+      const lista = veiculos.filter(v => v.clienteId === clienteId);
+      if (!clienteId || !lista.length) {
+        sel.innerHTML = '<option value="">Nenhum veículo deste cliente</option>';
+        document.getElementById('fidelidade-aviso').style.display = 'none';
+        recalcular();
+        return;
+      }
+      sel.innerHTML = lista.map(v =>
+        '<option value="'+v.id+'">'+esc(v.placa+' — '+v.modelo)+' ('+(v.lavagens||0)+' lavagens)</option>'
+      ).join('');
+      onVeiculoChange();
+    }
+
+    function onVeiculoChange() {
+      const veiculoId = Number(document.getElementById('ordem-veiculo').value);
+      const box = document.getElementById('fidelidade-aviso');
+      if (!veiculoId) { box.style.display = 'none'; recalcular(); return; }
+      const v = veiculos.find(x => x.id === veiculoId);
+      if (!v) return;
+      const lav = v.lavagens || 0;
+      box.style.display = 'block';
+      if (isGratis(lav)) {
+        box.className = 'info-box success';
+        box.innerHTML = '🎁 <strong>Lavagem GRÁTIS!</strong> Esta é a nº '+(lav+1)+' — cliente ganhou pela fidelidade.';
+      } else {
+        const faltam = CICLO - ((lav + 1) % CICLO);
+        box.className = 'info-box';
+        box.innerHTML = 'Faltam <strong>'+faltam+'</strong> lavagens para a próxima grátis. (Já fez '+lav+')';
+      }
+      recalcular();
+    }
+
+    function onServicoChange() {
+      const sel = document.getElementById('ordem-servico');
+      const opt = sel.options[sel.selectedIndex];
+      if (opt && opt.dataset.preco !== undefined) document.getElementById('ordem-valor-base').value = opt.dataset.preco;
+      recalcular();
+    }
+
+    // Só uma prévia: o valor oficial é recalculado pelo servidor ao abrir a ordem.
+    function recalcular() {
+      const base = Number(document.getElementById('ordem-valor-base').value) || 0;
+      const cera = document.getElementById('ordem-cera').checked;
+      let total = base + (cera ? CERA : 0);
+      const veiculoId = Number(document.getElementById('ordem-veiculo').value);
+      if (veiculoId) {
+        const v = veiculos.find(x => x.id === veiculoId);
+        if (v && isGratis(v.lavagens || 0)) total = cera ? CERA : 0;
+      }
+      let usarCash = Number(document.getElementById('ordem-cashback').value) || 0;
+      const cli = clientes.find(c => c.id === Number(document.getElementById('ordem-cliente').value));
+      const maxCash = cli ? (cli.cashback || 0) : 0;
+      usarCash = Math.min(Math.max(0, usarCash), maxCash, total);
+      total = Math.max(0, total - usarCash);
+      document.getElementById('ordem-cashback').value = usarCash;
+      document.getElementById('ordem-valor-final').value = total.toFixed(2);
+    }
+
+    let salvando = false;
+    async function salvarOrdem() {
+      if (salvando) return;
+      const clienteId = Number(document.getElementById('ordem-cliente').value);
+      const veiculoId = Number(document.getElementById('ordem-veiculo').value);
+      const servicoId = Number(document.getElementById('ordem-servico').value);
+      if (!clienteId || !veiculoId || !servicoId) { alert('Escolha o cliente, o veículo e o serviço.'); return; }
+      salvando = true;
+      try {
+        await ok(sb.rpc('criar_ordem', {
+          p_cliente: clienteId, p_veiculo: veiculoId, p_servico: servicoId,
+          p_cera: document.getElementById('ordem-cera').checked,
+          p_cash: Number(document.getElementById('ordem-cashback').value) || 0,
+          p_obs: document.getElementById('ordem-obs').value.trim().slice(0, 500),
+          p_valor_base: isAdmin() ? (Number(document.getElementById('ordem-valor-base').value) || 0) : null
+        }));
+        fecharModal('modal-ordem');
+        await carregarTudo();
+      } catch (e) {} finally { salvando = false; }
+    }
+
+    async function mudarStatus(id, status) {
+      if (!STATUS_OK.includes(status)) return;
+      try { await ok(sb.from('ordens').update({ status }).eq('id', id)); await carregarTudo(); } catch (e) {}
+    }
+    async function excluirOrdem(id) {
+      if (!confirm('Excluir esta ordem?')) return;
+      try { await ok(sb.from('ordens').delete().eq('id', id)); await carregarTudo(); } catch (e) {}
+    }
+
+    // ===== CLIENTES =====
+    function renderClientes() {
+      const el = document.getElementById('lista-clientes');
+      if (!clientes.length) {
+        el.innerHTML = '<div class="empty"><div class="icon">👤</div>Nenhum cliente ainda.<br>Toque no botão acima para cadastrar.</div>';
+        return;
+      }
+      el.innerHTML = clientes.map(c => {
+        const ind = c.indicadoPor ? clientes.find(x => x.id === c.indicadoPor) : null;
+        return '<div class="item-card"><div class="top"><div><div class="title">'+esc(c.nome)+'</div><div class="meta">📞 '+esc(c.telefone)+(ind?' · Indicado por '+esc(ind.nome):'')+'</div></div>'+(c.cashback>0?'<span class="badge badge-cash">'+money(c.cashback)+'</span>':'')+'</div><div class="row-actions"><button class="btn btn-outline btn-sm" onclick="abrirModalCliente('+c.id+')">Editar</button>'+(isAdmin()?'<button class="btn btn-danger btn-sm" onclick="excluirCliente('+c.id+')">Excluir</button>':'')+'</div></div>';
+      }).join('');
+    }
+
+    function abrirModalCliente(id) {
+      editId = id || null;
+      document.getElementById('titulo-modal-cliente').textContent = id ? 'Editar cliente' : 'Novo cliente';
+      const sel = document.getElementById('cliente-indicado-por');
+      sel.innerHTML = '<option value="">Ninguém</option>' + clientes.filter(c => c.id !== id).map(c => '<option value="'+c.id+'">'+esc(c.nome)+'</option>').join('');
+      if (id) {
+        const c = clientes.find(x => x.id === id);
+        if (!c) return;
+        document.getElementById('cliente-nome').value = c.nome;
+        document.getElementById('cliente-telefone').value = c.telefone;
+        document.getElementById('cliente-email').value = c.email || '';
+        sel.value = c.indicadoPor || '';
+      } else {
+        document.getElementById('cliente-nome').value = '';
+        document.getElementById('cliente-telefone').value = '';
+        document.getElementById('cliente-email').value = '';
+        sel.value = '';
+      }
+      document.getElementById('modal-cliente').classList.add('open');
+    }
+
+    async function salvarCliente() {
+      const nome = document.getElementById('cliente-nome').value.trim();
+      const telefone = document.getElementById('cliente-telefone').value.trim();
+      const email = document.getElementById('cliente-email').value.trim();
+      const indVal = document.getElementById('cliente-indicado-por').value;
+      const indicado_por = indVal ? Number(indVal) : null;
+      if (!nome || !telefone) { alert('Preencha o nome e o telefone.'); return; }
+      const row = { nome, telefone, email: email || null, indicado_por };
+      try {
+        if (editId) await ok(sb.from('clientes').update(row).eq('id', editId));
+        else await ok(sb.from('clientes').insert(row));
+        fecharModal('modal-cliente');
+        await carregarTudo();
+      } catch (e) {}
+    }
+
+    async function excluirCliente(id) {
+      if (!confirm('Excluir este cliente? Os veículos dele também serão excluídos.')) return;
+      try { await ok(sb.from('clientes').delete().eq('id', id)); await carregarTudo(); } catch (e) {}
+    }
+
+    // ===== VEÍCULOS =====
+    function renderVeiculos() {
+      const el = document.getElementById('lista-veiculos');
+      if (!veiculos.length) {
+        el.innerHTML = '<div class="empty"><div class="icon">🚗</div>Nenhum veículo ainda.<br>Cadastre a placa do carro.</div>';
+        return;
+      }
+      el.innerHTML = veiculos.map(v => {
+        const cli = clientes.find(c => c.id === v.clienteId);
+        const lav = v.lavagens || 0;
+        const resto = lav % CICLO;
+        const faltam = (resto === 0 && lav > 0) ? 0 : CICLO - resto;
+        return '<div class="item-card"><div class="top"><div><div class="title" style="font-size:20px;letter-spacing:1px">'+esc(v.placa)+'</div><div class="meta">'+esc(v.modelo)+(v.cor?' · '+esc(v.cor):'')+' · '+esc(cli?cli.nome:'—')+'</div><div class="meta">'+lav+' lavagens · '+(faltam===0?'<span class="badge badge-gratis">PRÓXIMA GRÁTIS</span>':faltam+' para grátis')+'</div></div></div><div class="row-actions"><button class="btn btn-outline btn-sm" onclick="abrirModalVeiculo('+v.id+')">Editar</button>'+(isAdmin()?'<button class="btn btn-danger btn-sm" onclick="excluirVeiculo('+v.id+')">Excluir</button>':'')+'</div></div>';
+      }).join('');
+    }
+
+    function abrirModalVeiculo(id) {
+      editId = id || null;
+      document.getElementById('titulo-modal-veiculo').textContent = id ? 'Editar veículo' : 'Novo veículo';
+      const sel = document.getElementById('veiculo-cliente');
+      sel.innerHTML = '<option value="">Toque para escolher...</option>' + clientes.map(c => '<option value="'+c.id+'">'+esc(c.nome)+'</option>').join('');
+      if (id) {
+        const v = veiculos.find(x => x.id === id);
+        if (!v) return;
+        document.getElementById('veiculo-placa').value = v.placa;
+        document.getElementById('veiculo-modelo').value = v.modelo;
+        document.getElementById('veiculo-cor').value = v.cor || '';
+        sel.value = v.clienteId;
+      } else {
+        document.getElementById('veiculo-placa').value = '';
+        document.getElementById('veiculo-modelo').value = '';
+        document.getElementById('veiculo-cor').value = '';
+        sel.value = '';
+      }
+      document.getElementById('modal-veiculo').classList.add('open');
+    }
+
+    async function salvarVeiculo() {
+      const placa = document.getElementById('veiculo-placa').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const modelo = document.getElementById('veiculo-modelo').value.trim();
+      const cor = document.getElementById('veiculo-cor').value.trim();
+      const cliente_id = Number(document.getElementById('veiculo-cliente').value);
+      if (!placa || !modelo || !cliente_id) { alert('Preencha a placa, o modelo e o cliente.'); return; }
+      if (!/^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(placa)) { alert('Placa inválida. Use o formato ABC1D23 ou ABC1234.'); return; }
+      const row = { placa, modelo, cor, cliente_id };
+      try {
+        if (editId) await ok(sb.from('veiculos').update(row).eq('id', editId));
+        else await ok(sb.from('veiculos').insert(row));
+        fecharModal('modal-veiculo');
+        await carregarTudo();
+      } catch (e) {}
+    }
+
+    async function excluirVeiculo(id) {
+      if (!confirm('Excluir este veículo?')) return;
+      try { await ok(sb.from('veiculos').delete().eq('id', id)); await carregarTudo(); } catch (e) {}
+    }
+
+    // ===== SERVIÇOS (só admin altera) =====
+    function renderServicos() {
+      const el = document.getElementById('lista-servicos');
+      if (!servicos.length) { el.innerHTML = '<div class="empty"><div class="icon">🧴</div>Nenhum serviço.</div>'; return; }
+      el.innerHTML = servicos.map(s =>
+        '<div class="item-card"><div class="top"><div><div class="title">'+esc(s.nome)+'</div><div class="meta">'+esc(s.descricao)+'</div></div><div style="font-size:18px;font-weight:700">'+money(s.preco)+'</div></div>'+(isAdmin()?'<div class="row-actions"><button class="btn btn-outline btn-sm" onclick="abrirModalServico('+s.id+')">Editar preço</button><button class="btn btn-danger btn-sm" onclick="excluirServico('+s.id+')">Excluir</button></div>':'')+'</div>'
+      ).join('');
+    }
+
+    function abrirModalServico(id) {
+      if (!isAdmin()) return;
+      editId = id || null;
+      document.getElementById('titulo-modal-servico').textContent = id ? 'Editar serviço' : 'Novo serviço';
+      if (id) {
+        const s = servicos.find(x => x.id === id);
+        if (!s) return;
+        document.getElementById('servico-nome').value = s.nome;
+        document.getElementById('servico-preco').value = s.preco;
+        document.getElementById('servico-descricao').value = s.descricao || '';
+      } else {
+        document.getElementById('servico-nome').value = '';
+        document.getElementById('servico-preco').value = '';
+        document.getElementById('servico-descricao').value = '';
+      }
+      document.getElementById('modal-servico').classList.add('open');
+    }
+
+    async function salvarServico() {
+      const nome = document.getElementById('servico-nome').value.trim();
+      const preco = Math.max(0, Number(document.getElementById('servico-preco').value) || 0);
+      const descricao = document.getElementById('servico-descricao').value.trim();
+      if (!nome) { alert('Preencha o nome.'); return; }
+      const row = { nome, preco, descricao };
+      try {
+        if (editId) await ok(sb.from('servicos').update(row).eq('id', editId));
+        else await ok(sb.from('servicos').insert(row));
+        fecharModal('modal-servico');
+        await carregarTudo();
+      } catch (e) {}
+    }
+
+    async function excluirServico(id) {
+      if (!confirm('Excluir este serviço?')) return;
+      try { await ok(sb.from('servicos').delete().eq('id', id)); await carregarTudo(); } catch (e) {}
+    }
+
+    // ===== ESTOQUE =====
+    function renderEstoque() {
+      const el = document.getElementById('lista-estoque');
+      if (!estoque.length) { el.innerHTML = '<div class="empty"><div class="icon">📦</div>Estoque vazio.</div>'; return; }
+      el.innerHTML = estoque.map(e => {
+        const baixo = e.qtd <= (e.minimo || 0);
+        return '<div class="item-card"><div class="top"><div><div class="title">'+esc(e.nome)+'</div><div class="meta">Mínimo: '+(e.minimo||0)+' '+esc(e.unidade)+'</div></div><div style="text-align:right"><div style="font-size:24px;font-weight:800;color:'+(baixo?'var(--danger)':'var(--success)')+'">'+e.qtd+' <span style="font-size:14px">'+esc(e.unidade)+'</span></div>'+(baixo?'<span class="badge badge-low">Acabando!</span>':'<span class="badge badge-ok">OK</span>')+'</div></div><div class="row-actions"><button class="btn btn-outline btn-sm" onclick="ajustarEstoque('+e.id+',1)">+1</button><button class="btn btn-outline btn-sm" onclick="ajustarEstoque('+e.id+',-1)">−1</button><button class="btn btn-outline btn-sm" onclick="abrirModalEstoque('+e.id+')">Editar</button>'+(isAdmin()?'<button class="btn btn-danger btn-sm" onclick="excluirEstoque('+e.id+')">Excluir</button>':'')+'</div></div>';
+      }).join('');
+    }
+
+    function abrirModalEstoque(id) {
+      editId = id || null;
+      document.getElementById('titulo-modal-estoque').textContent = id ? 'Editar produto' : 'Novo produto';
+      if (id) {
+        const e = estoque.find(x => x.id === id);
+        if (!e) return;
+        document.getElementById('estoque-nome').value = e.nome;
+        document.getElementById('estoque-qtd').value = e.qtd;
+        document.getElementById('estoque-unidade').value = e.unidade;
+        document.getElementById('estoque-min').value = e.minimo || 0;
+      } else {
+        document.getElementById('estoque-nome').value = '';
+        document.getElementById('estoque-qtd').value = '';
+        document.getElementById('estoque-unidade').value = 'un';
+        document.getElementById('estoque-min').value = '5';
+      }
+      document.getElementById('modal-estoque').classList.add('open');
+    }
+
+    async function salvarEstoque() {
+      const nome = document.getElementById('estoque-nome').value.trim();
+      const qtd = Number(document.getElementById('estoque-qtd').value);
+      const unidade = document.getElementById('estoque-unidade').value;
+      const minimo = Math.max(0, Number(document.getElementById('estoque-min').value) || 0);
+      if (!nome || isNaN(qtd) || qtd < 0) { alert('Preencha o nome e a quantidade.'); return; }
+      const row = { nome, qtd, unidade, minimo };
+      try {
+        if (editId) await ok(sb.from('estoque').update(row).eq('id', editId));
+        else await ok(sb.from('estoque').insert(row));
+        fecharModal('modal-estoque');
+        await carregarTudo();
+      } catch (e) {}
+    }
+
+    async function ajustarEstoque(id, delta) {
+      try { await ok(sb.rpc('ajustar_estoque', { p_id: id, p_delta: delta })); await carregarTudo(); } catch (e) {}
+    }
+
+    async function excluirEstoque(id) {
+      if (!confirm('Excluir este produto?')) return;
+      try { await ok(sb.from('estoque').delete().eq('id', id)); await carregarTudo(); } catch (e) {}
+    }
+
+    // ===== FIDELIDADE =====
+    function renderFidelidade() {
+      const el = document.getElementById('lista-fidelidade');
+      const lista = [...veiculos].sort((a, b) => (b.lavagens||0) - (a.lavagens||0));
+      if (!lista.length) {
+        el.innerHTML = '<div class="empty">Nenhum veículo cadastrado.</div>';
+      } else {
+        el.innerHTML = lista.map(v => {
+          const cli = clientes.find(c => c.id === v.clienteId);
+          const lav = v.lavagens || 0;
+          const prog = lav % CICLO;
+          const pct = (prog / CICLO) * 100;
+          return '<div class="item-card"><div class="title">'+esc(v.placa)+' · '+esc(v.modelo)+'</div><div class="meta">'+esc(cli?cli.nome:'—')+' · '+lav+' lavagens</div><div class="meta" style="margin-top:8px">Progresso para grátis: '+prog+'/'+CICLO+'</div><div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:'+pct+'%"></div></div></div>';
+        }).join('');
+      }
+      const el2 = document.getElementById('lista-cashback');
+      const comCash = clientes.filter(c => (c.cashback||0) > 0 || (c.indicacoes||0) > 0);
+      if (!comCash.length) {
+        el2.innerHTML = '<div class="empty">Nenhum cashback ainda.</div>';
+      } else {
+        el2.innerHTML = comCash.map(c =>
+          '<div class="item-card"><div class="top"><div class="title">'+esc(c.nome)+'</div><span class="badge badge-cash">'+money(c.cashback)+'</span></div><div class="meta">'+(c.indicacoes||0)+' indicações</div></div>'
+        ).join('');
+      }
+    }
+
+    function fecharModal(id) {
+      document.getElementById(id).classList.remove('open');
+      editId = null;
+    }
+    document.querySelectorAll('.modal-overlay').forEach(m => {
+      m.addEventListener('click', e => { if (e.target === m) fecharModal(m.id); });
+    });
+  </script>
+</body>
+</html>
